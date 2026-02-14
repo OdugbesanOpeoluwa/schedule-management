@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { rpc } from "../lib/client";
 import { ScheduleService } from "../gen/service";
 import {
@@ -9,18 +9,29 @@ import {
 
 export function AppointmentForm({
     editId,
+    initialData,
     onDone,
 }: {
     editId?: string;
+    initialData?: any;
     onDone: () => void;
 }) {
-    const [title, setTitle] = useState("");
-    const [desc, setDesc] = useState("");
+    const [title, setTitle] = useState(initialData?.title || "");
+    const [desc, setDesc] = useState(initialData?.description || "");
     const [start, setStart] = useState("");
     const [end, setEnd] = useState("");
-    const [location, setLocation] = useState("");
+    const [location, setLocation] = useState(initialData?.location || "");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        if (initialData) {
+            // format dates for datetime-local input (YYYY-MM-DDTHH:mm)
+            const fmt = (d: Date) => d.toISOString().slice(0, 16);
+            setStart(fmt(initialData.startTime));
+            setEnd(fmt(initialData.endTime));
+        }
+    }, [initialData]);
 
     async function handleSubmit(e: FormEvent) {
         e.preventDefault();

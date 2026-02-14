@@ -21,11 +21,12 @@ export function AppointmentList({
     onEdit,
     refresh,
 }: {
-    onEdit: (id: string) => void;
+    onEdit: (apt: Apt) => void;
     refresh: number;
 }) {
     const [apts, setApts] = useState<Apt[]>([]);
     const [error, setError] = useState("");
+    const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null);
 
     useEffect(() => {
         load();
@@ -57,12 +58,13 @@ export function AppointmentList({
         }
     }
 
-    async function handleDelete(id: string) {
-        if (!confirm("Cancel this appointment?")) return;
+    async function confirmDelete() {
+        if (!confirmingDelete) return;
         try {
             const req = new DeleteAppointmentRequest();
-            req.setId(id);
+            req.setId(confirmingDelete);
             await rpc(ScheduleService.DeleteAppointment, req);
+            setConfirmingDelete(null);
             load();
         } catch (err: any) {
             setError(err.message);
@@ -86,11 +88,24 @@ export function AppointmentList({
                     {apt.location && <p className="apt-loc">📍 {apt.location}</p>}
                     {apt.description && <p className="apt-desc">{apt.description}</p>}
                     <div className="apt-btns">
-                        <button onClick={() => onEdit(apt.id)}>Edit</button>
-                        <button onClick={() => handleDelete(apt.id)} className="danger">Cancel</button>
+                        <button onClick={() => onEdit(apt)}>Edit</button>
+                        <button onClick={() => setConfirmingDelete(apt.id)} className="danger">Cancel</button>
                     </div>
                 </div>
             ))}
+
+            {confirmingDelete && (
+                <div className="modal-overlay">
+                    <div className="modal">
+                        <h3>Cancel Appointment?</h3>
+                        <p>This action cannot be undone.</p>
+                        <div className="modal-btns">
+                            <button className="danger" onClick={confirmDelete}>Yes, Cancel</button>
+                            <button onClick={() => setConfirmingDelete(null)}>No, Keep</button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

@@ -10,12 +10,12 @@ function App() {
   const auth = useAuthState();
   const [page, setPage] = useState<"login" | "register">("login");
   const [showForm, setShowForm] = useState(false);
-  const [editId, setEditId] = useState<string | undefined>();
+  const [selectedApt, setSelectedApt] = useState<any | undefined>();
   const [refresh, setRefresh] = useState(0);
 
   function done() {
     setShowForm(false);
-    setEditId(undefined);
+    setSelectedApt(undefined);
     setRefresh(r => r + 1);
   }
 
@@ -39,11 +39,18 @@ function App() {
               <Register onSwitch={() => setPage("login")} />
             )
           ) : showForm ? (
-            <AppointmentForm editId={editId} onDone={done} />
+            <AppointmentForm
+              editId={selectedApt?.id}
+              initialData={selectedApt}
+              onDone={done}
+            />
           ) : (
             <>
               <button className="new-btn" onClick={() => setShowForm(true)}>+ New Appointment</button>
-              <AppointmentList onEdit={(id) => { setEditId(id); setShowForm(true); }} refresh={refresh} />
+              <AppointmentList
+                onEdit={(apt) => { setSelectedApt(apt); setShowForm(true); }}
+                refresh={refresh}
+              />
             </>
           )}
         </main>
