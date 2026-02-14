@@ -1,0 +1,171 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f5f5f5;
+  color: #1a1a1a;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+header h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+/* auth forms */
+.auth-box {
+  max-width: 360px;
+  margin: 40px auto;
+}
+
+.auth-box h2 {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input, textarea {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #555;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+button:hover { background: #1d4ed8; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+button.danger { background: #dc2626; }
+button.danger:hover { background: #b91c1c; }
+button.link {
+  background: none;
+  color: #2563eb;
+  padding: 0;
+  text-decoration: underline;
+  font-size: inherit;
+}
+
+.switch { margin-top: 12px; font-size: 13px; }
+.err { color: #dc2626; font-size: 13px; }
+.empty { color: #888; font-size: 14px; }
+
+/* appointment cards */
+.new-btn { margin-bottom: 16px; }
+
+.apt-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.apt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.apt-time { font-size: 13px; color: #6b7280; }
+.apt-loc { font-size: 13px; color: #6b7280; margin-top: 4px; }
+.apt-desc { font-size: 14px; color: #444; margin-top: 4px; }
+
+.apt-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.apt-btns button {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.badge.confirmed { background: #d1fae5; color: #059669; }
+.badge.cancelled { background: #fee2e2; color: #dc2626; }
+
+/* form layout */
+.apt-form {
+  max-width: 480px;
+}
+
+.apt-form h2 { margin-bottom: 16px; }
+
+.form-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.form-btns button:last-child {
+  background: #e5e7eb;
+  color: #333;
+}
